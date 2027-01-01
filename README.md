@@ -52,7 +52,7 @@ rm -rf ~/.cache/thumbnails/*
 ## Packaging & Prebuilt Releases
 
 ### Debian / Ubuntu
-Prebuilt `.deb` packages are attached to each [GitHub Release](releases). Install with `apt`:
+Prebuilt `.deb` packages are attached to each [GitHub Release](../../releases). Install with `apt`:
 
 ```bash
 sudo apt install ./qtrsvgplugin-*-Linux.deb
@@ -67,7 +67,7 @@ cd build && cpack -G DEB
 ```
 
 ### Arch Linux / EndeavourOS
-Prebuilt `.pkg.tar.zst` packages are attached to each [GitHub Release](releases), or you can build and install directly from the included `PKGBUILD`:
+Prebuilt `.pkg.tar.zst` packages are attached to each [GitHub Release](../../releases), or you can build and install directly from the included `PKGBUILD`:
 
 ```bash
 cd packaging/arch
