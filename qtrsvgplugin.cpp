@@ -1,10 +1,11 @@
+#include <librsvg/rsvg.h>
+
 #include <QImageIOPlugin>
 #include <QImageIOHandler>
 #include <QImage>
 #include <QSize>
 #include <QVariant>
 #include <QtMath>
-#include <librsvg/rsvg.h>
 
 class RsvgHandler : public QImageIOHandler {
 public:
