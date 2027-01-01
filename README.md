@@ -49,15 +49,38 @@ Clear KDE/Qt's thumbnail cache so Dolphin and Gwenview regenerate existing SVG t
 rm -rf ~/.cache/thumbnails/*
 ```
 
-## Packaging (`.deb` / `.rpm`)
+## Packaging & Prebuilt Releases
 
-You can generate a clean system package using CPack:
+### Debian / Ubuntu
+Prebuilt `.deb` packages are attached to each [GitHub Release](releases). Install with `apt`:
+
+```bash
+sudo apt install ./qtrsvgplugin-*-Linux.deb
+```
+
+Or build a `.deb` locally from source:
 
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
+cmake --build build --parallel
 cd build && cpack -G DEB
 ```
+
+### Arch Linux / EndeavourOS
+Prebuilt `.pkg.tar.zst` packages are attached to each [GitHub Release](releases), or you can build and install directly from the included `PKGBUILD`:
+
+```bash
+cd packaging/arch
+makepkg -si
+```
+
+### Post-Install (All Distros)
+Clear your thumbnail cache so Dolphin and other Qt apps regenerate SVG previews using `librsvg`:
+
+```bash
+rm -rf ~/.cache/thumbnails/*
+```
+
 
 ## License
 
