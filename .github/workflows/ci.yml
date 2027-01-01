@@ -72,8 +72,8 @@ jobs:
               return 0;
           }
           EOF
-          g++ -fPIC $(pkg-config --cflags --libs Qt6Gui) \
-            build/verify.cpp -o build/verify
+          g++ -fPIC build/verify.cpp -o build/verify \
+            $(pkg-config --cflags --libs Qt6Gui)
           QT_PLUGIN_PATH="$PWD/build/test_plugins" \
             xvfb-run -a ./build/verify
 
