@@ -1,0 +1,30 @@
+# Maintainer: scarlion1
+pkgname=qt6-rsvg-imageformat-git
+pkgver=r1.0000000
+pkgrel=1
+pkgdesc="Qt 6 QImageIOPlugin using librsvg for CSS3/SVG 2 rendering and HiDPI scaling"
+arch=('x86_64' 'aarch64')
+url="https://github.com/scarlion1/qt6-rsvg-imageformat"
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'librsvg' 'cairo' 'glib2')
+makedepends=('cmake' 'git' 'pkgconf')
+provides=('qt6-rsvg-imageformat')
+conflicts=('qt6-rsvg-imageformat')
+source=("${pkgname}::git+${url}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "${srcdir}/${pkgname}"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  cmake -B build -S "${srcdir}/${pkgname}" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build
+}
+
+package() {
+  DESTDIR="${pkgdir}" cmake --install build
+}
