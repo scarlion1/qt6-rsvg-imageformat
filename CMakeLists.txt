@@ -16,6 +16,7 @@ qt_add_plugin(qrsvg
 )
 
 target_link_libraries(qrsvg PRIVATE Qt6::Core Qt6::Gui PkgConfig::RSVG)
+target_compile_definitions(qrsvg PRIVATE QT_NO_KEYWORDS)
 
 if(DEFINED QT6_INSTALL_PLUGINS)
     set(QT_IMAGEFORMATS_INSTALL_DIR "${QT6_INSTALL_PLUGINS}/imageformats")
