@@ -1,5 +1,7 @@
 # qt6-rsvg-imageformat
 
+[![Build and Test](https://github.com/scarlion1/qt6-rsvg-imageformat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/scarlion1/qt6-rsvg-imageformat/actions/workflows/ci.yml)
+
 A lightweight Qt 6 `QImageIOPlugin` backed by [`librsvg`](https://gitlab.gnome.org/GNOME/librsvg) that brings full SVG 2 and CSS3 color support (including `hsl()`, `hsla()`, modern gradients, and filters) to Qt applications on Linux.
 
 ## Why does this exist?
