@@ -1,22 +1,33 @@
+---
 name: Build and Test
 
-on:
+"on":
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
   pull_request:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
 
 jobs:
   build-ubuntu:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install Qt6 and librsvg dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake pkg-config qt6-base-dev librsvg2-dev xvfb
+          sudo apt-get install -y \
+            build-essential \
+            cmake \
+            pkg-config \
+            qt6-base-dev \
+            librsvg2-dev \
+            xvfb
 
       - name: Configure CMake
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -29,7 +40,8 @@ jobs:
           mkdir -p build/test_plugins/imageformats
           cp build/libqrsvg.so build/test_plugins/imageformats/
           cat << 'EOF' > build/test.svg
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="hsl(14.8, 63.1%, 59.6%)">
+          <svg xmlns="http://w3.org" viewBox="0 0 100 100"
+               fill="hsl(14.8, 63.1%, 59.6%)">
             <rect width="100" height="100"/>
           </svg>
           EOF
@@ -51,15 +63,19 @@ jobs:
               QRgb px = img.pixel(100, 100);
               // Expected terracotta #D97757 -> R=217, G=119, B=87
               if (qRed(px) < 210 || qGreen(px) < 110 || qBlue(px) < 80) {
-                  std::fprintf(stderr, "Color mismatch: R=%d G=%d B=%d\n", qRed(px), qGreen(px), qBlue(px));
+                  std::fprintf(stderr, "Color mismatch: R=%d G=%d B=%d\n",
+                               qRed(px), qGreen(px), qBlue(px));
                   return 1;
               }
-              std::printf("Verified: rendered 200x200 with RGB(%d, %d, %d)\n", qRed(px), qGreen(px), qBlue(px));
+              std::printf("Verified: rendered 200x200 with RGB(%d, %d, %d)\n",
+                          qRed(px), qGreen(px), qBlue(px));
               return 0;
           }
           EOF
-          g++ -fPIC $(pkg-config --cflags --libs Qt6Gui) build/verify.cpp -o build/verify
-          QT_PLUGIN_PATH="$PWD/build/test_plugins" xvfb-run -a ./build/verify
+          g++ -fPIC $(pkg-config --cflags --libs Qt6Gui) \
+            build/verify.cpp -o build/verify
+          QT_PLUGIN_PATH="$PWD/build/test_plugins" \
+            xvfb-run -a ./build/verify
 
       - name: Build .deb package
         run: |
